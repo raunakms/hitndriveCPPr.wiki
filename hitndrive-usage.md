@@ -1,10 +1,10 @@
 
-#### Installation
+### Installation
 First install the HIT'nDRIVE tool containing the C++ scripts (from <https://github.com/sfu-compbio/hitndrive>), clone the repo using following command
 ```sh
 git clone git@github.com:sfu-compbio/hitndrive.git
 ```
-Then copy the `hitndriveCPP_main.R` file to the same directory where the CPP scripts from above is installed.
+Then copy the `hitndriveCPP_main.R` file (from this repo) to the same directory where the C++ scripts from above is installed.
 
 <br/><br/>
 
@@ -22,6 +22,12 @@ First create the directory structure as instructed below. `<batch.name>` is user
         |-- <batch.name>/
 ```
 
+- `../hitndrive/` : root path under which all files and folders of HIT'nDRIVE is maintained. 
+- `../hitndrive/graph/` : path where you may store network graph (interaction network) and influence matrix files.
+- `../hitndrive/analysis/` : path where all analysis results are stored
+- `../hitndrive/analysis/<batch.name>` : path were individual projects are defined. `<batch.name>` is user defined project folder name.
+
+
 #### 2. Install and Place necessary files
 - Copy all C++ scripts downloaded from <https://github.com/sfu-compbio/hitndrive> to the following path `../hitndrive/lib/`
 - Configure `../hitndrive/lib/Makefile` with path to CPLEX as instructed in <https://github.com/sfu-compbio/hitndrive>
@@ -31,7 +37,8 @@ First create the directory structure as instructed below. `<batch.name>` is user
 - Copy network graph (interaction network) to the following path `../hitndrive/graph/` 
 
 #### 3. Generation of Graph Influence Matrix
-If installing for the first time execute `buildGraph()` and `getHTMatrixInversionR()` functions in R. Skip this if you have already executed these two functions before.
+If installing for the first time execute `buildGraph()` and `getHTMatrixInversionR()` functions in R. Skip this if you have already executed these two functions before. This command is required only for first installation use. However, if the interaction network is different in subsequenct analysis, this function should be used again with the correct interaction network.
+
 ```sh
 buildGraph(dir.wrk, batch.name, network.name, file.network)
 
@@ -40,6 +47,7 @@ getHTMatrixInversionR(dir.wrk, batch.name, network.name)
 
 #### 4. Generating and Solving ILP
 Then execute `runHITnDRIVE()` function. This will first generate the CPLEX INPUT FILES (.lp) within the following path `../hitndrive/analysis/<batch.name>/scripts`
+
 ```sh
 # GENERATE ILP FILES ---
 runHITnDRIVE(dir.wrk, batch.name, output.name, network.name, filename.alteration, filename.outlier, generateILP=TRUE)
