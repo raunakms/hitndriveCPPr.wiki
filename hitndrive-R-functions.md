@@ -7,9 +7,9 @@ buildGraph(dir.wrk, batch.name, network.name, file.network)
 ```
 
 #### Input Parameters:
-- `dir.wrk` : Path of the working directory which is `../hitndrive/`
+- `dir.wrk` : path of the working directory which is `../hitndrive/`
 - `batch.name` : name of the project directory
-- `network.name` : name of the interaction network which will be tagged in the output file name. For example: *STRING10*, *HPRD*, *REACTOME*, *KEGG*, etc
+- `network.name` : name of the interaction network which will be tagged in the prefix of the output file name. For example: *STRING10*, *HPRD*, *REACTOME*, *KEGG*, etc
 - `file.network` : path of the interaction network graph file. 
 
 #### Output:
@@ -34,19 +34,36 @@ The first and second columns contains the names of the interacting gene pairs. T
 
 # getHTMatrixInversionR
 
-Executes `./getHTMatrixInversion` C++ command to create Hitting Time matrix form the user defined interaction network. This command is required only for first installation use. However, if the interaction network is different in subsequenct analysis, this function should be used again with the correct interaction network. Note: this function should be used after running `buildGraph` function. t `getHTMatrixInversionR` uses the output of `buildGraph` function as one if its required input.
+Executes `./getHTMatrixInversion` C++ command to create Hitting Time matrix form the user defined interaction network. This command is required only for first installation use. However, if the interaction network is different in subsequenct analysis, this function should be used again with the correct interaction network. Note: this function should be used after running `buildGraph` function. `getHTMatrixInversionR` uses the output of `buildGraph` function as one if its required input.
 
 ```sh
 getHTMatrixInversionR(dir.wrk, batch.name, network.name)
 ```
 
 #### Input Parameters:
-- `dir.wrk` : Path of the working directory which is `../hitndrive/`
+- `dir.wrk` : path of the working directory which is `../hitndrive/`
 - `batch.name` : name of the project directory
-- `network.name` : name of the interaction network which will be tagged in the output file name. For example: *STRING10*, *HPRD*, *REACTOME*, *KEGG*, etc
+- `network.name` : name of the interaction network which will be tagged in the prefix of the output file name. For example: *STRING10*, *HPRD*, *REACTOME*, *KEGG*, etc
 
 #### Output:
 - Output files will be generated within `../hitndrive/graph/` directory
 - `<network.name>.ht` : file containing hitting time matrix values
 
 <br/><br/>
+
+# runHITnDRIVE
+
+Executes `./hitndrive` C++ command to generate CPLEX ILP (.lp) files. This command also help parse the output solution file from CPLEX to fetch the final set of driver genes. However, this command does not run CPLEX. To run CPLEX a standard cluster job submission protocol should be followed.
+
+```sh
+runHITnDRIVE(dir.wrk, batch.name, output.name, network.name, filename.alteration, filename.outlier, generateILP)
+```
+
+#### Input Parameters:
+- `dir.wrk` : path of the working directory which is `../hitndrive/`
+- `batch.name` : name of the project directory
+- `output.name` : name of the analysis which will be tagged in the prefix of the output file names
+- `network.name` : name of the interaction network which will be tagged in the prefix of the output file name. For example: *STRING10*, *HPRD*, *REACTOME*, *KEGG*, etc
+- `file.alteration` : path of the input alteration file
+- `file.outlier` : path of the input expression outlier file
+- `generateILP`: logical. If `TRUE`, generates ILP (.lp) files which are input to CPLEX. If `FALSE`, parses the output solution files generated from CPLEX to fetch final sets of driver genes.
