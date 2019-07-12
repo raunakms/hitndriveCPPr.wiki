@@ -56,7 +56,10 @@ getHTMatrixInversionR(dir.wrk, batch.name, network.name)
 Executes `./hitndrive` C++ command to generate CPLEX ILP (.lp) files. This command also help parse the output solution file from CPLEX to fetch the final set of driver genes. However, this command does not run CPLEX. To run CPLEX a standard cluster job submission protocol should be followed.
 
 ```sh
-runHITnDRIVE(dir.wrk, batch.name, output.name, network.name, filename.alteration, filename.outlier, generateILP)
+runHITnDRIVE(dir.wrk, batch.name, output.name, network.name, 
+            filename.alteration, filename.outlier, 
+            alpha, beta, gamma, 
+            file.seed.genes, generateILP)
 ```
 
 #### Input Parameters:
@@ -66,4 +69,27 @@ runHITnDRIVE(dir.wrk, batch.name, output.name, network.name, filename.alteration
 - `network.name` : name of the interaction network which will be tagged in the prefix of the output file name. For example: *STRING10*, *HPRD*, *REACTOME*, *KEGG*, etc
 - `file.alteration` : path of the input alteration file
 - `file.outlier` : path of the input expression outlier file
+- `alpha` : HIT'nDRIVE parameter; a vector containing the fraction of total expression outlier genes in all patients to be covered; expessed in value between [0,1]. Note: alpha >= beta 
+- `beta` : HIT'nDRIVE parameter; a vector containing the fraction of expression outlier genes per patient to be covered; expessed in value between [0,1]: Note: alpha >= beta 
+- `gamma` :  HIT'nDRIVE parameter; a vector containing the fraction of total influence exerted by the driver gene to the expression outlier genes it covers; expessed in value between [0,1] 
+- `file.seed.genes` :
 - `generateILP`: logical. If `TRUE`, generates ILP (.lp) files which are input to CPLEX. If `FALSE`, parses the output solution files generated from CPLEX to fetch final sets of driver genes.
+
+
+#### Example:
+```sh
+# GENERATE ILP FILES ---
+runHITnDRIVE(dir.wrk, batch.name, output.name, network.name, 
+            filename.alteration, filename.outlier, 
+            alpha, beta, gamma, 
+            file.seed.genes, generateILP=TRUE)
+
+# THEN SUBMIT YOUR JOB(s) IN SLURM CLUSTER MACHINE TO RUN CPLEX ILP SOLVER ---
+$ sbatch [../analysis/<batch.name>/scripts/main.sh]
+
+# AFTER YOU HAVE OBTAINED SOLUTION FILES FROM CPLEX, RUN THIS TO GET FINAL DRIVER GENES ---
+runHITnDRIVE(dir.wrk, batch.name, output.name, network.name, 
+            filename.alteration, filename.outlier, 
+            alpha, beta, gamma, 
+            file.seed.genes, generateILP=FALSE)
+```

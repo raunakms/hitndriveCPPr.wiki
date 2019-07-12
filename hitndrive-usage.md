@@ -50,13 +50,19 @@ Then execute `runHITnDRIVE()` function. This will first generate the CPLEX INPUT
 
 ```sh
 # GENERATE ILP FILES ---
-runHITnDRIVE(dir.wrk, batch.name, output.name, network.name, filename.alteration, filename.outlier, generateILP=TRUE)
+runHITnDRIVE(dir.wrk, batch.name, output.name, network.name, 
+            filename.alteration, filename.outlier, 
+            alpha, beta, gamma, 
+            file.seed.genes, generateILP=TRUE)
 
 # THEN SUBMIT YOUR JOB(s) IN SLURM CLUSTER MACHINE TO RUN CPLEX ILP SOLVER ---
 $ sbatch [../analysis/<batch.name>/scripts/main.sh]
 
 # AFTER YOU HAVE OBTAINED SOLUTION FILES FROM CPLEX, RUN THIS TO GET FINAL DRIVER GENES ---
-runHITnDRIVE(dir.wrk, batch.name, output.name, network.name, filename.alteration, filename.outlier, generateILP=FALSE)
+runHITnDRIVE(dir.wrk, batch.name, output.name, network.name, 
+            filename.alteration, filename.outlier, 
+            alpha, beta, gamma, 
+            file.seed.genes, generateILP=FALSE)
 ```
 
 All resulting files can be found within the following path `../hitndrive/analysis/<batch.name>/`  
