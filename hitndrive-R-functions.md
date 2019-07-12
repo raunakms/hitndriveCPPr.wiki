@@ -13,7 +13,7 @@ buildGraph(dir.wrk, batch.name, network.name, file.network)
 - `file.network` : path of the interaction network graph file. 
 
 #### Output:
-- Output files will be generated within `../hitndrive/graph/` directory
+Output files are generated in `../hitndrive/graph/` directory
 - `<network.name>.nodes` : file containing the list of unique nodes of graph
 - `<network.name>.graph` : containes graph data structure of the interaction network
 
@@ -46,7 +46,7 @@ getHTMatrixInversionR(dir.wrk, batch.name, network.name)
 - `network.name` : name of the interaction network which will be tagged in the prefix of the output file name. For example: *STRING10*, *HPRD*, *REACTOME*, *KEGG*, etc
 
 #### Output:
-- Output files will be generated within `../hitndrive/graph/` directory
+Output file is generated in `../hitndrive/graph/` directory
 - `<network.name>.ht` : file containing hitting time matrix values
 
 <br/><br/>
@@ -76,18 +76,21 @@ runHITnDRIVE(dir.wrk, batch.name, output.name, network.name,
 - `generateILP`: logical. If `TRUE`, generates ILP (.lp) files which are input to CPLEX. If `FALSE`, parses the output solution files generated from CPLEX to fetch final sets of driver genes.
 
 #### Output:
-- Output files will be generated within `../hitndrive/analysis/<batch.name>/` directory
-- `hitndrive_params.tsv` : file containing HIT'nDRIVE input parameters combination 
-- `<output.name>.bip` :  file containing bipartite graph of altered genes and expression outlier genes
-- `<output.name>.drivers` : file containing the solution driver genes for the particular parameter combination
-- `<output.name>.log` : log file
-- `<output.name>.lp` : CPLEX input file
-- `<output.name>.sol` : CPLEX output solution file
-- `<output.name>.stat.alterations` : file containing alteration gene statistics
-- `<output.name>.stat.outliers` : file containing expression outlier gene statistics
+Output files are generated in `../hitndrive/analysis/<batch.name>/` directory
+- `hitndrive_params.tsv` : file containing HIT'nDRIVE input parameters combination. Each combination of HIT'nDRIVE parameters - `alpha`, `beta`, and `gamma` corresponds to the number represetnted as `_xx` in the output filenames described below.
+- `<output.name>_xx.bip` :  file containing bipartite graph of altered genes and expression outlier genes
+- `<output.name>_xx.drivers` : file containing the solution driver genes for the particular parameter combination
+- `<output.name>_xx.log` : log file
+- `<output.name>_xx.lp` : CPLEX input file
+- `<output.name>_xx.sol` : CPLEX output solution file
+- `<output.name>_xx.stat.alterations` : file containing alteration gene statistics
+- `<output.name>_xx.stat.outliers` : file containing expression outlier gene statistics
 - `<output.name>_solution_driver_genes.tsv` : file containing driver genes per HIT'nDRIVE parameter combination
 - `<output.name>_patient_specific_driver_genes.tsv` : file containing driver genes per patient sample per HIT'nDRIVE parameter combination
 
+The following scripts are generated in `../hitndrive/analysis/<batch.name>/scripts/` directory
+- `<output.name>_xx.sh` : bash script for job submission in slurm cluster
+- `main.sh` : bash script for batch job submission in slurm cluster. Usefull if you have multiple combinations of HIT'nDRIVE parameters - `alpha`, `beta`, and `gamma`
 
 
 #### Example:
