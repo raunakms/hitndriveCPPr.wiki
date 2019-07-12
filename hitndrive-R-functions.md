@@ -72,8 +72,22 @@ runHITnDRIVE(dir.wrk, batch.name, output.name, network.name,
 - `alpha` : HIT'nDRIVE parameter; a vector containing the fraction of total expression outlier genes in all patients to be covered; expessed in value between [0,1]. Note: alpha >= beta 
 - `beta` : HIT'nDRIVE parameter; a vector containing the fraction of expression outlier genes per patient to be covered; expessed in value between [0,1]: Note: alpha >= beta 
 - `gamma` :  HIT'nDRIVE parameter; a vector containing the fraction of total influence exerted by the driver gene to the expression outlier genes it covers; expessed in value between [0,1] 
-- `file.seed.genes` :
+- `file.seed.genes` : path of file containing the list of seed genes which forces ILP to select the seed gene as a driver gene. Note: this is not a part of original HIT'nDRIVE formulation. But used as an internal control for experimental purpose only. Defaults to `"NULL"`. This parameter should be left to `"NULL"` to get the HIT'nDRIVE driver genes.
 - `generateILP`: logical. If `TRUE`, generates ILP (.lp) files which are input to CPLEX. If `FALSE`, parses the output solution files generated from CPLEX to fetch final sets of driver genes.
+
+#### Output:
+- Output files will be generated within `../hitndrive/analysis/<batch.name>/` directory
+- `hitndrive_params.tsv` : file containing HIT'nDRIVE input parameters combination 
+- `<output.name>.bip` :  file containing bipartite graph of altered genes and expression outlier genes
+- `<output.name>.drivers` : file containing the solution driver genes for the particular parameter combination
+- `<output.name>.log` : log file
+- `<output.name>.lp` : CPLEX input file
+- `<output.name>.sol` : CPLEX output solution file
+- `<output.name>.stat.alterations` : file containing alteration gene statistics
+- `<output.name>.stat.outliers` : file containing expression outlier gene statistics
+- `<output.name>_solution_driver_genes.tsv` : file containing driver genes per HIT'nDRIVE parameter combination
+- `<output.name>_patient_specific_driver_genes.tsv` : file containing driver genes per patient sample per HIT'nDRIVE parameter combination
+
 
 
 #### Example:
