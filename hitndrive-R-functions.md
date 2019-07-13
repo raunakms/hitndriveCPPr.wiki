@@ -28,7 +28,7 @@ GENE_A    GENE_D  WEIGHT_A_D
 ...
 ```
 
-The first and second columns contains the names of the interacting gene pairs. The third column contains the weight of the edge connecting the gene pairs scaled between [0,1].
+Each row represents an interacting gene-pair information. The first and second columns contains the names of the interacting gene pairs. The third column contains the weight of the edge connecting the gene pairs scaled between [0,1].
 
 <br/><br/>
 
