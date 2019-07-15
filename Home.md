@@ -1,8 +1,8 @@
-This wiki provides details of R functions in hitndriverCPPr as well as input data preparation for HIT'nDRIVE.
+This wiki provides details of R functions in hitndriverCPPr as well as input data preparation guide for HIT'nDRIVE.
 
-This repository contains R-wrapper functions to execute **HIT'nDRIVE** (<https://github.com/sfu-compbio/hitndrive>) tool. These R functions are specifically designed to work with the *Slurm version 19.05* linux cluster.
+This repository contains R-wrapper functions to execute **HIT'nDRIVE** (<https://github.com/sfu-compbio/hitndrive>) tool. These R functions are specifically designed to work with the *Slurm version 19.05* linux cluster architecture.
 
-Please refer to <https://github.com/sfu-compbio/hitndrive> if your are working on a different environment.
+If you are working on a different cluster architecture, please change the batch script for cluster job submission ((see here)(https://github.com/raunakms/hitndriveCPPr/wiki/Function-Descriptions)) and also refer to <https://github.com/sfu-compbio/hitndrive>.
 
 ## Setup
 #### System Requirements

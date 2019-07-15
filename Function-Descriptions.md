@@ -89,7 +89,7 @@ Output files are generated in `../hitndrive/analysis/<batch.name>/` directory
 - `<output.name>_patient_specific_driver_genes.tsv` : file containing driver genes per patient sample per HIT'nDRIVE parameter combination
 
 The following scripts are generated in `../hitndrive/analysis/<batch.name>/scripts/` directory
-- `<output.name>_xx.sh` : bash script for job submission in slurm cluster
+- `<output.name>_xx.sh` : batch script for job submission in slurm cluster. You many also change the values of different arguments in the batch script as required or change the argument values in `get.slurm` function in the `hitndriveCPP_main.R` script. If you are working on a different cluster architecture, please change the batch script and also refer to <https://github.com/sfu-compbio/hitndrive>.
 - `main.sh` : bash script for batch job submission in slurm cluster. Usefull if you have multiple combinations of HIT'nDRIVE parameters - `alpha`, `beta`, and `gamma`
 
 
