@@ -1,6 +1,9 @@
+**Disclaimer**
+>Below are recommended suggestions to be considered while preparing input data for HIT'nDRIVE. The suggestions may or may not be applicable depending on the biological or computational question the user is trying to address or the nature of omic-data available. It is up to the user's discretion to follow, partially follow, not follow, or modify this guide. It is up to the user, how the input data is prepared. As long as the basic data structure (or format) is strictly followed, HIT'nDRIVE should run smoothly.
+
 # How to prepare the Alteration data
 
-Alteration data is one of the input essential to run HIT'nDRIVE algorithm. The file contains the name of genes that are identified to have evidence of sequence level or structural alterations such as mutations, copy-number aberrations, in-dels, structural variations, gene-fusions, etc per sample (or patient) analyzed. The following guide is intended for mutationa and copy number aberration data preparations.
+Alteration data is one of the input essential to run HIT'nDRIVE algorithm. The file contains the name of genes that are identified to have evidence of sequence level or structural alterations such as mutations, copy-number aberrations, in-dels, structural variations, gene-fusions, etc per sample (or patient) analyzed. The following guide is intended for mutation and copy number aberration data preparations.
 
 <br/><br/>
 
@@ -26,7 +29,7 @@ PATIENT_04  GENE_D
 ...
 ```
 
-- The first column must have a header name as `SampleID`. This column contains id of the sample or patient analyzed. Please avoid any symbol such as `-` that resembles mathematical operative symbol. If present the CPLEX may treat these entities as mathematical operations sybmols.
+- The first column must have a header name as `SampleID`. This column contains id of the sample or patient analyzed. Please avoid any symbol such as `-` that resembles mathematical operative symbol. If present the CPLEX may treat these entities as mathematical operations symbols.
 - The second column must have a header name as `GeneName`. These genes are those that have any evidence of sequence level or structural alterations such as mutations, copy-number aberrations, in-dels, structural variations, gene-fusions, etc. Note: Gene names containing `-` symbols will be automatically converted to that with non-mathematical symbol that are permitted by CPLEX.
 - Note: All `GeneName` present in this file MUST be a subset of genes present in the interaction network. Please remove any genes that are not represented in the interaction network.
 - Note: All unique `SampleID` present in this file MUST have one-to-one relation in the expression outlier data file. Please remove any samples that does not have matching expression outlier data.
