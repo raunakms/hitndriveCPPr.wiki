@@ -69,7 +69,7 @@ PATIENT_04  GENE_D
 - First, assess the "group behaviour" of the expression outlier genes. For this, perform differental expression analysis comparing the tumor samples to the normal samples using Student's t-test (or wilcoxon rank sum test). This will result in *p-value* (P<sub>value</sub>) of each gene analyzed. Consider only those genes that are indentified as expression outlier genes (from previous steps using GESD test). Then compute *q-value* (Q<sub>value</sub>) where, <br/> Q<sub>value</sub> = -log(P<sub>value</sub>)
 - Next, we will assess the extent of deviation of gene expression in the tumor sample as compared to the mean of the gene-expression values across all tumor samples in the cohort. For this tranform the gene expression data to *z-score* (Z) values. Then get the absolute value of the *z-score* which we will call as Z<sub>abs</sub>.
 - For every expression outlier gene multiply the respective Q<sub>value</sub> and Z<sub>abs</sub>. <br/> S = Q<sub>value</sub> * Z<sub>abs</sub>
-- Finally, for each tumor sample, get the normalized expression outllier gene weight (W) . <br/> ![equation](http://bit.ly/2Z5ISwb)
+- Finally, for each tumor sample, get the normalized expression outllier gene weight (W) . <br/> ![equation](http://www.sciweavers.org/tex2img.php?eq=W%20%3D%20%20%5Cfrac%7BS%7D%7B%20%5Csum%20S%20%7D%20&bc=White&fc=Black&im=png&fs=12&ff=txfonts&edit=0)
 
 ## Data Format
 
