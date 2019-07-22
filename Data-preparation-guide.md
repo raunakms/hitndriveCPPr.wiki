@@ -15,12 +15,12 @@ In essence, we want to feed the most confident set of pathogenic alterations to 
 - Annotate the mutations using mutation annotation software such as Annovar.
 - Convert the file to the Mutation Annotation Format (MAF) file.
 - Select only **non-silent mutations** i.e. select those mutations that effects the protein.
-- Remove those genes that encodes proteins of more than 1500 amino acids in length (i.e. filter out longer genes) but rescue (i.e. retain) any genes thar are present in the Cancer Genes Census (CGC) database.
+- Remove those genes that encodes proteins of more than 1500 amino acids in length (i.e. filter out longer genes) but rescue (i.e. retain) any genes that are present in the Cancer Genes Census (CGC) database.
 
 
 ## Copy Number Alterationa data
 
-- Since copy number alteration spanning different chormosomal regions effects a large number of genes across the region, it is recommended that only those genes with "High Copy Gain" and "Homozygous Copy Loss" status be selected.
+- Since copy number alteration spanning different chromosomal regions effects a large number of genes across the region, it is recommended that only those genes with "High Copy Gain" and "Homozygous Copy Loss" status be selected.
 - If using GISTIC processed data, select genes with copy number states "+2" or "-2".
 - The Mutation and Copy number alteration data may be analyzed separately using HIT'nDRIVE and then combined the results later.
 
@@ -59,17 +59,17 @@ PATIENT_04  GENE_D
 - Here, we define the outlier genes as those that aberrantly express in tumor sample as compared to the normal samples.
 - For this, we will use **Generalized Extreme Studentized Deviate (GESD)** test. Follow the instructions to run GESD as described in the follwing link: [https://github.com/raunakms/GESD](https://github.com/raunakms/GESD)
 - Use GESD test to compare the transcriptome profile of each tumor sample (one at a time) with that from a number of available normal samples.
-- For each gene, if the tumor sample is identified as the most extremly deviated sample (using critical value $\alpha=0.1$, the corresponding gene is labeled as an expression outlier gene for that tumor sample. Note: the critical value alpha in the GESD function many be modified as per user's requirement.
+- For each gene, if the tumor sample is identified as the most extremely deviated sample (using critical value $\alpha=0.1$, the corresponding gene is labeled as an expression outlier gene for that tumor sample. Note: the critical value alpha in the GESD function many be modified as per user's requirement.
 - This procedure should be repeated for every tumor sample.
 - In this way, we will obtain a set of expression outlier genes per tumor sample.
 
 ## Compute expression outlier gene weight
 - The expression outlier gene weight are the numerical scores (weights) between [0,1] (0 is the lowest and 1 is the highest weight).
 - The sum total of the expression outlier gene weight for each tumor sample should be equal to 1. 
-- First, assess the "group behaviour" of the expression outlier genes. For this, perform differental expression analysis comparing the tumor samples to the normal samples using Student's t-test (or wilcoxon rank sum test). This will result in *p-value* ($P_{value}$) of each gene analyzed. Consider only those genes that are indentified as expression outlier genes (from previous steps using GESD test). Then compute *q-value* ($Q_{value}$) where, <br/> $Q_{value} = -log(P_{value}$)
-- Next, we will assess the extent of deviation of gene expression in the tumor sample as compared to the mean of the gene-expression values across all tumor samples in the cohort. For this tranform the gene expression data to *z-score* ($Z_{score}$) values. <br/>$Z_{score}=\frac{x-\mu}{\sigma}$, where $x$ is gene-expression value, $\mu$ mean of gene-expression values across all tumor samples, and $\sigma$ is the standard deviation of gene-expression values across all tumor samples. <br/>Then get the absolute value of the *z-score* which we will call as $Z_{abs}$ where, <br/> $Z_{abs}=|Z_{score}|$.
+- First, assess the "group behaviour" of the expression outlier genes. For this, perform differential expression analysis comparing the tumor samples to the normal samples using Student's t-test (or wilcoxon rank sum test). This will result in *p-value* ($P_{value}$) of each gene analyzed. Consider only those genes that are identified as expression outlier genes (from previous steps using GESD test). Then compute *q-value* ($Q_{value}$) where, <br/> $Q_{value} = -log(P_{value}$)
+- Next, we will assess the extent of deviation of gene expression in the tumor sample as compared to the mean of the gene-expression values across all tumor samples in the cohort. For this transform the gene expression data to *z-score* ($Z_{score}$) values. <br/>$Z_{score}=\frac{x-\mu}{\sigma}$, where $x$ is gene-expression value, $\mu$ mean of gene-expression values across all tumor samples, and $\sigma$ is the standard deviation of gene-expression values across all tumor samples. <br/>Then get the absolute value of the *z-score* which we will call as $Z_{abs}$ where, <br/> $Z_{abs}=|Z_{score}|$.
 - For every expression outlier gene multiply the respective $Q_{value}$ and $Z_{abs}$. <br/> $S=Q_{value} * Z_{abs}$
-- Finally, for each tumor sample, get the normalized expression outllier gene weight $W$. <br/> $W=\frac{S}{\sum{S}}$
+- Finally, for each tumor sample, get the normalized expression outlier gene weight $W$. <br/> $W=\frac{S}{\sum{S}}$
 
 ## Data Format
 
@@ -103,10 +103,10 @@ PATIENT_04  GENE_Y      0.10
 ...
 ```
 
-- The first column must have a header name as `SampleID`. This column contains id of the sample or patient analyzed. Please avoid any symbol such as `-` that resembles mathematical operative symbol. If present the CPLEX may treat these entities as mathematical operations sybmols.
+- The first column must have a header name as `SampleID`. This column contains id of the sample or patient analyzed. Please avoid any symbol such as `-` that resembles mathematical operative symbol. If present the CPLEX may treat these entities as mathematical operations symbols.
 - The second column must have a header name as `GeneName`. These genes are those that are identified as expression outlier genes. Note: Gene names containing `-` symbols will be automatically converted to that with non-mathematical symbol that are permitted by CPLEX.
 - The third column must have a header name as `Weight`. This is a numerical weight scaled between [0,1] given to each expression outlier gene. Note: the sum of all expression outlier gene weights for each sample must be equal to 1.
-- Note: The expression outlier can be calcluated using either gene microarray, RNA-seq, or Protein expression quantified from Mass spectrometry.
+- Note: The expression outlier can be calculated using either gene microarray, RNA-seq, or Protein expression quantified from Mass spectrometry.
 - Note: All `GeneName` present in this file MUST be a subset of genes present in the interaction network. Please remove any genes that are not represented in the interaction network.
 - Note: All unique `SampleID` present in this file MUST have one-to-one relation in the expression outlier data file. Please remove any samples that does not have matching alteration data.
 
