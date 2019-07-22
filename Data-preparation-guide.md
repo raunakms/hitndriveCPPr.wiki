@@ -59,17 +59,17 @@ PATIENT_04  GENE_D
 - Here, we define the outlier genes as those that aberrantly express in tumor sample as compared to the normal samples.
 - For this, we will use **Generalized Extreme Studentized Deviate (GESD)** test. Follow the instructions to run GESD as described in the follwing link: [https://github.com/raunakms/GESD](https://github.com/raunakms/GESD)
 - Use GESD test to compare the transcriptome profile of each tumor sample (one at a time) with that from a number of available normal samples.
-- For each gene, if the tumor sample is identified as the most extremly deviated sample (using critical value ![equation](http://bit.ly/2GqHehc) ($\alpha$) = 0.1), the corresponding gene is labeled as an expression outlier gene for that tumor sample. Note: the critical value ($\alpha$) in the GESD function many be modified as per user's requirement.
+- For each gene, if the tumor sample is identified as the most extremly deviated sample (using critical value ![equation](http://bit.ly/2GqHehc), the corresponding gene is labeled as an expression outlier gene for that tumor sample. Note: the critical value alpha in the GESD function many be modified as per user's requirement.
 - This procedure should be repeated for every tumor sample.
 - In this way, we will obtain a set of expression outlier genes per tumor sample.
 
 ## Compute expression outlier gene weight
 - The expression outlier gene weight are the numerical scores (weights) between [0,1] (0 is the lowest and 1 is the highest weight).
 - The sum total of the expression outlier gene weight for each tumor sample should be equal to 1. 
-- First, assess the "group behaviour" of the expression outlier genes. For this, perform differental expression analysis comparing the tumor samples to the normal samples using Student's t-test (or wilcoxon rank sum test). This will result in *p-value* ($P_{value}$) of each gene analyzed. Consider only those genes that are indentified as expression outlier genes (from previous steps using GESD test). Then compute *q-value* ($Q_{value}$) where, <br/> $Q_{value} = -log(P_{value})$
-- Next, we will assess the extent of deviation of gene expression in the tumor sample as compared to the mean of the gene-expression values across all tumor samples in the cohort. For this tranform the gene expression data to *z-score* ($Z$) values. Then get the absolute value of the *z-score* which we will call as $Z_{abs}$.
-- For every expression outlier gene multiply the respective $Q_{value}$ and $Z_{abs}$. <br/> $S = Q_{value} * Z_{abs}$
-- Finally, for each tumor sample, get the normalized expression outllier gene weight ($W$) . <br/> $W =  S / \sum S$
+- First, assess the "group behaviour" of the expression outlier genes. For this, perform differental expression analysis comparing the tumor samples to the normal samples using Student's t-test (or wilcoxon rank sum test). This will result in *p-value* (P<sub>value</sub>) of each gene analyzed. Consider only those genes that are indentified as expression outlier genes (from previous steps using GESD test). Then compute *q-value* (Q<sub>value</sub>) where, <br/> Q<sub>value</sub> = -log(P<sub>value</sub>)
+- Next, we will assess the extent of deviation of gene expression in the tumor sample as compared to the mean of the gene-expression values across all tumor samples in the cohort. For this tranform the gene expression data to *z-score* (Z) values. Then get the absolute value of the *z-score* which we will call as Z<sub>abs</sub>.
+- For every expression outlier gene multiply the respective Q<sub>value</sub> and Z<sub>abs</sub>. <br/> S = Q<sub>value</sub> * Z<sub>abs</sub>
+- Finally, for each tumor sample, get the normalized expression outllier gene weight (W) . <br/> ![equation](http://bit.ly/2Gp3J69)
 
 ## Data Format
 
