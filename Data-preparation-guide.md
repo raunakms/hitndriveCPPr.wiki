@@ -59,7 +59,7 @@ PATIENT_04  GENE_D
 - Here, we define the outlier genes as those that aberrantly express in tumor sample as compared to the normal samples.
 - For this, we will use **Generalized Extreme Studentized Deviate (GESD)** test. Follow the instructions to run GESD as described in the follwing link: [https://github.com/raunakms/GESD](https://github.com/raunakms/GESD)
 - Use GESD test to compare the transcriptome profile of each tumor sample (one at a time) with that from a number of available normal samples.
-- For each gene, if the tumor sample is identified as the most extremly deviated sample (using critical value <math>\alpha</math> ($\alpha$) = 0.1), the corresponding gene is labeled as an expression outlier gene for that tumor sample. Note: the critical value ($\alpha$) in the GESD function many be modified as per user's requirement.
+- For each gene, if the tumor sample is identified as the most extremly deviated sample (using critical value ![equation](http://bit.ly/2GqHehc) ($\alpha$) = 0.1), the corresponding gene is labeled as an expression outlier gene for that tumor sample. Note: the critical value ($\alpha$) in the GESD function many be modified as per user's requirement.
 - This procedure should be repeated for every tumor sample.
 - In this way, we will obtain a set of expression outlier genes per tumor sample.
 
