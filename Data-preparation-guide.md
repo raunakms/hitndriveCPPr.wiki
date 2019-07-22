@@ -64,8 +64,12 @@ PATIENT_04  GENE_D
 - In this way, we will obtain a set of expression outlier genes per tumor sample.
 
 ## Compute expression outlier gene weight
-<under_construction>
-
+- The expression outlier gene weight are the numerical scores (weights) between [0,1] (0 is the lowest and 1 is the highest weight).
+- The sum total of the expression outlier gene weight for each tumor sample should be equal to 1. 
+- First, assess the "group behaviour" of the expression outlier genes. For this, perform differental expression analysis comparing the tumor samples to the normal samples using Student's t-test (or wilcoxon rank sum test). This will result in *p-value* ($P_{value}$) of each gene analyzed. Consider only those genes that are indentified as expression outlier genes (from previous steps using GESD test). Then compute *q-value* ($Q_{value}$) where, <br/> $Q_{value} = -log(P_{value})$
+- Next, we will assess the extent of deviation of gene expression in the tumor sample as compared to the mean of the gene-expression values across all tumor samples in the cohort. For this tranform the gene expression data to *z-score* ($Z$) values. Then get the absolute value of the *z-score* which we will call as $Z_{abs}$.
+- For every expression outlier gene multiply the respective $Q_{value}$ and $Z_{abs}$. <br/> $S = Q_{value} * Z_{abs}$
+- Finally, for each tumor sample, get the normalized expression outllier gene weight ($W$) . <br/> $W =  S / \sum S$
 
 ## Data Format
 
