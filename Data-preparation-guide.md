@@ -71,6 +71,8 @@ PATIENT_04  GENE_D
 - For every expression outlier gene multiply the respective Q<sub>value</sub> and Z<sub>abs</sub>. <br/> S = Q<sub>value</sub> * Z<sub>abs</sub>
 - Finally, for each tumor sample, get the normalized expression outllier gene weight (W) . <br/> ![equation](http://www.sciweavers.org/tex2img.php?eq=W%20%3D%20%20%5Cfrac%7BS%7D%7B%20%5Csum%20S%20%7D%20&bc=White&fc=Black&im=png&fs=12&ff=txfonts&edit=0)
 
+$ \sum_{\forall i}{x_i^{2}} $
+
 ## Data Format
 
 Tab separated file with the sample in the first column, the expression outlier gene in the second column, and the outlier gene weight in the third column.
