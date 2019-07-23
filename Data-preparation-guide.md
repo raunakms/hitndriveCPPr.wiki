@@ -1,3 +1,5 @@
+If you do not see the mathematical equations properly rendered, please refer to the [PDF version of this page](https://github.com/raunakms/hitndriveCPPr/blob/master/hitndrive_data_preparation_guide.pdf).
+
 **Disclaimer**
 >Below are recommended suggestions to be considered while preparing input data for HIT'nDRIVE. The suggestions may or may not be applicable depending on the biological or computational question the user is trying to address or the nature of omic-data available. It is up to the user's discretion to follow, partially follow, not follow, or modify this guide. It is up to the user, how the input data is prepared. As long as the basic data structure (or format) is strictly followed, HIT'nDRIVE should run smoothly.
 <br/><br/>
