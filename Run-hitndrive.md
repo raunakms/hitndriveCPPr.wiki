@@ -37,7 +37,7 @@ First create the directory structure as instructed below. `<batch.name>` is user
 - Copy network graph (interaction network) to the following path `../hitndrive/graph/` 
 
 #### 3. Generation of Graph Influence Matrix
-If installing for the first time execute `buildGraph()` and `getHTMatrixInversionR()` functions in R. Skip this if you have already executed these two functions before. This command is required only for first installation use. However, if the interaction network is different in subsequenct analysis, this function should be used again with the correct interaction network.
+If installing for the first time execute `buildGraph()` and `getHTMatrixInversionR()` functions in R. Skip this if you have already executed these two functions before. This command is required only for first installation use. However, if the interaction network is different in subsequent analysis, this function should be used again with the correct interaction network.
 
 ```sh
 buildGraph(dir.wrk, batch.name, network.name, file.network)

@@ -24,7 +24,7 @@ GENE_H  GENE_E  WEIGHT_H_E
 
 # Alteration data
 
-Used as in input to `runHITnDRIVE` function. Contains the infomation on genes altered per sample analyzed. The columns in the file must be tab separated.
+Used as in input to `runHITnDRIVE` function. Contains the information on genes altered per sample analyzed. The columns in the file must be tab separated.
 
 ```sh
 SampleID    GeneName
@@ -39,7 +39,7 @@ PATIENT_04  GENE_D
 ...
 ```
 
-- The first column must have a header name as `SampleID`. This column contains id of the sample or patient analyzed. Please avoid any symbol such as `-` that resembles mathematical operative symbol. If present the CPLEX may treat these entities as mathematical operations sybmols.
+- The first column must have a header name as `SampleID`. This column contains id of the sample or patient analyzed. Please avoid any symbol such as `-` that resembles mathematical operative symbol. If present the CPLEX may treat these entities as mathematical operations symbols.
 - The second column must have a header name as `GeneName`. These genes are those that have any evidence of sequence level or structural alterations such as mutations, copy-number aberrations, in-dels, structural variations, gene-fusions, etc. Note: Gene names containing `-` symbols will be automatically converted to that with non-mathematical symbol that are permitted by CPLEX.
 - Note: All `GeneName` present in this file MUST be a subset of genes present in the interaction network. Please remove any genes that are not represented in the interaction network.
 - Note: All unique `SampleID` present in this file MUST have one-to-one relation in the expression outlier data file. Please remove any samples that does not have matching expression outlier data.
@@ -49,7 +49,7 @@ PATIENT_04  GENE_D
 
 # Expression Outlier data
 
-Used as in input to `runHITnDRIVE` function. Contains the infomation on expression outlier genes altered per sample analyzed. The columns in the file must be tab separated.
+Used as in input to `runHITnDRIVE` function. Contains the information on expression outlier genes altered per sample analyzed. The columns in the file must be tab separated.
 
 ```sh
 SampleID    GeneName    Weight
@@ -80,10 +80,10 @@ PATIENT_04  GENE_Y      0.10
 ```
 
 
-- The first column must have a header name as `SampleID`. This column contains id of the sample or patient analyzed. Please avoid any symbol such as `-` that resembles mathematical operative symbol. If present the CPLEX may treat these entities as mathematical operations sybmols.
+- The first column must have a header name as `SampleID`. This column contains id of the sample or patient analyzed. Please avoid any symbol such as `-` that resembles mathematical operative symbol. If present the CPLEX may treat these entities as mathematical operations symbols.
 - The second column must have a header name as `GeneName`. These genes are those that are identified as expression outlier genes. Note: Gene names containing `-` symbols will be automatically converted to that with non-mathematical symbol that are permitted by CPLEX.
 - The third column must have a header name as `Weight`. This is a numerical weight scaled between [0,1] given to each expression outlier gene. Note: the sum of all expression outlier gene weights for each sample must be equal to 1.
-- Note: The expression outlier can be calcluated using either gene microarray, RNA-seq, or Protein expression quantified from Mass spectrometry.
+- Note: The expression outlier can be calculated using either gene microarray, RNA-seq, or Protein expression quantified from Mass spectrometry.
 - Note: All `GeneName` present in this file MUST be a subset of genes present in the interaction network. Please remove any genes that are not represented in the interaction network.
 - Note: All unique `SampleID` present in this file MUST have one-to-one relation in the expression outlier data file. Please remove any samples that does not have matching alteration data.
 - More details on how to prepare expression data from be found under the [Data Preparation Guide](https://github.com/raunakms/hitndriveCPPr/wiki/Data-preparation-guide).
